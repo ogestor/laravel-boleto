@@ -417,6 +417,16 @@ abstract class AbstractRemessa
     {
         return count($this->aRegistros[self::DETALHE]) + 2;
     }
+    
+    /**
+     * Função que mostra a quantidade de linhas do arquivo.
+     *
+     * @return int
+     */
+    protected function getCountDetalhes()
+    {
+        return count($this->aRegistros[self::DETALHE]) + 2;
+    }
 
     /**
      * Função para adicionar multiplos boletos.
