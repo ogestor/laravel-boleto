@@ -74,6 +74,26 @@ abstract class AbstractRemessa extends AbstractRemessaGeneric
     {
         return $this->aRegistros[self::TRAILER_LOTE];
     }
+    
+    /**
+     * Função que mostra a quantidade de linhas do arquivo.
+     *
+     * @return int
+     */
+    protected function getCountDetalhes()
+    {
+        return count($this->aRegistros[self::DETALHE]);
+    }
+ 
+    /**
+     * Função que mostra a quantidade de linhas do arquivo.
+     *
+     * @return int
+     */
+    protected function getCount()
+    {
+        return $this->getCountDetalhes() + 4;
+    }
 
     /**
      * Inicia a edição do header
