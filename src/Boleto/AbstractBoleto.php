@@ -64,6 +64,12 @@ abstract class AbstractBoleto implements BoletoContract
      */
     protected $multa = 0;
     /**
+     * Valor para mora multa
+     *
+     * @var float
+     */
+    public $multaApos = 0;
+    /**
      * Valor para mora juros
      *
      * @var float
