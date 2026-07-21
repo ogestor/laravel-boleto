@@ -1156,6 +1156,30 @@ abstract class AbstractBoleto implements BoletoContract
     public function getJurosApos()
     {
         return $this->jurosApos ? $this->jurosApos : false;
+    } 
+    
+    /**
+     * Seta a quantidade de dias apos o vencimento que cobra a multa
+     *
+     * @param  int $multaApos
+     *
+     * @return AbstractBoleto
+     */
+    public function setMultaApos($multaApos)
+    {
+        $this->multaApos = max((int) $multaApos, 0);
+ 
+        return $this;
+    }
+ 
+    /**
+     * Retorna a quantidade de dias apos o vencimento que cobra a multa
+     *
+     * @return int
+     */
+    public function getMultaApos()
+    {
+        return $this->multaApos;
     }
 
     /**
