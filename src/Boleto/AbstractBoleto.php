@@ -610,6 +610,16 @@ abstract class AbstractBoleto implements BoletoContract
     }
 
     /**
+     * Retorna a data do juro após
+     *
+     * @return Carbon
+     */
+    public function getDataVencimentoApos()
+    {
+        return $this->getDataVencimento()->copy()->addDays((int) $this->getJurosApos());
+    }
+
+    /**
      * Define o campo aceite
      *
      * @param  string $aceite
