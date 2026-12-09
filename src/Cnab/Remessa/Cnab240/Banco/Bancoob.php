@@ -69,6 +69,24 @@ class Bancoob extends AbstractRemessa implements RemessaContract
      * @var null
      */
     protected $fimArquivo = "\n";
+    
+    /**
+     * Numero do convenio
+     *
+     * @var null
+     */
+    protected $convenio;
+
+    public function setConvenio($convenio)
+    {
+        $this->convenio = Util::onlyNumbers((string) $convenio);
+        return $this;
+    }
+
+    public function getConvenio()
+    {
+        return $this->convenio;
+    }
 
     /**
      * @param BoletoContract $boleto
@@ -268,7 +286,7 @@ class Bancoob extends AbstractRemessa implements RemessaContract
         $this->add(9, 17, '');
         $this->add(18, 18, strlen(Util::onlyNumbers($this->getBeneficiario()->getDocumento())) == 14 ? 2 : 1);
         $this->add(19, 32, Util::formatCnab('9', Util::onlyNumbers($this->getBeneficiario()->getDocumento()), 14));
-        $this->add(33, 52, '');
+        $this->add(33, 52, Util::formatCnab('9', $this->getConvenio() ?: 0, 20));
         $this->add(53, 57, Util::formatCnab('9', $this->getAgencia(), 5));
         $this->add(58, 58, CalculoDv::bancoobAgencia($this->getAgencia()));
         $this->add(59, 70, Util::formatCnab('9', $this->getConta(), 12));
@@ -342,7 +360,7 @@ class Bancoob extends AbstractRemessa implements RemessaContract
         $this->add(4, 7, '0001');
         $this->add(8, 8, '5');
         $this->add(9, 17, '');
-        $this->add(18, 23, Util::formatCnab('9', $this->getCount(), 6));
+        $this->add(18, 23, Util::formatCnab('9', count($this->aRegistros[self::DETALHE]) + 2, 6));
         $this->add(24, 29, Util::formatCnab('9', count($this->boletos), 6));
         $this->add(30, 46, Util::formatCnab('9', $valor, 17, 2));
         $this->add(47, 52, Util::formatCnab('9', 0, 6));
@@ -366,7 +384,7 @@ class Bancoob extends AbstractRemessa implements RemessaContract
         $this->add(8, 8, '9');
         $this->add(9, 17, '');
         $this->add(18, 23, Util::formatCnab('9', 1, 6));
-        $this->add(24, 29, Util::formatCnab('9', $this->getCount() + 4, 6));
+        $this->add(24, 29, Util::formatCnab('9', count($this->aRegistros[self::DETALHE]) + 4, 6));
         $this->add(30, 35, '000000');
         $this->add(36, 240, '');
 
